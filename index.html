@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASSEEJ | Luxury Textiles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&family=Noto+Sans+Arabic:wght@400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000000;
+            color: #FFFEF4;
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        .font-arabic {
+            font-family: 'Noto Sans Arabic', sans-serif;
+        }
+        .font-serif {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C9A24D;
+            border-radius: 0px;
+        }
+        .burgundy-glow:hover {
+            box-shadow: 0 0 20px rgba(201, 162, 77, 0.6);
+        }
+        .transition-standard {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* RTL adjustments */
+        [dir="rtl"] .rtl-flip {
+            transform: scaleX(-1);
+        }
+        h1 { font-size: 56px; font-weight: 300; line-height: 1.1; }
+        h2 { font-size: 32px; font-weight: 300; line-height: 1.2; }
+        
+        /* Global Reset for Border Radius */
+        * { border-radius: 0px !important; }
+
+        /* Custom selection color */
+        ::selection {
+            background: #C9A24D;
+            color: #FFFEF4;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.12.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

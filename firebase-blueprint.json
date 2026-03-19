@@ -1,0 +1,45 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user-specific settings and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "favoriteProducts": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "UserDesign": {
+      "title": "User Design",
+      "description": "Saved curtain designs from the customizer.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "fabricId": { "type": "string" },
+        "headingStyle": { "type": "string" },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "quantity": { "type": "number" },
+        "totalPrice": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fabricId", "totalPrice"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile documents."
+    },
+    "/users/{userId}/designs/{designId}": {
+      "schema": "UserDesign",
+      "description": "User's saved designs."
+    }
+  }
+}

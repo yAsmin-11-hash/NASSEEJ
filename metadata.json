@@ -1,0 +1,7 @@
+{
+  "name": "NASSEEJ | Luxury Textile House",
+  "description": "High-end website for a luxury fabric and curtain business, featuring an interactive price calculator and multilingual support.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

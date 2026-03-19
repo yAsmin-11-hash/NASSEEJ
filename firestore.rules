@@ -1,0 +1,112 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: /users/{userId}
+    // Document ID: userId
+    // Fields:
+    //   - uid: string (required, immutable) - Firebase Auth UID
+    //   - email: string (required, immutable) - User's email
+    //   - displayName: string (optional) - User's display name
+    //   - photoURL: string (optional) - User's photo URL
+    //   - favoriteProducts: list (optional) - List of product IDs
+    //   - createdAt: timestamp (required, immutable) - Creation time
+    //
+    // Collection: /users/{userId}/designs/{designId}
+    // Document ID: designId
+    // Fields:
+    //   - uid: string (required, immutable) - Owner's UID
+    //   - fabricId: string (required) - ID of the selected fabric
+    //   - headingStyle: string (required) - Selected heading style
+    //   - width: number (required) - Window width
+    //   - height: number (required) - Window height
+    //   - quantity: number (required) - Quantity
+    //   - totalPrice: number (required) - Total calculated price
+    //   - createdAt: timestamp (required, immutable) - Creation time
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+          (request.auth.token.email == "soltaniyasmin111@gmail.com" && request.auth.token.email_verified == true));
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidUser(data) {
+      return data.uid is string && data.uid == request.auth.uid &&
+             isValidEmail(data.email) &&
+             (!('displayName' in data) || data.displayName is string) &&
+             (!('photoURL' in data) || data.photoURL is string) &&
+             (!('favoriteProducts' in data) || data.favoriteProducts is list) &&
+             data.createdAt is timestamp;
+    }
+
+    function isValidDesign(data) {
+      return data.uid is string && data.uid == request.auth.uid &&
+             data.fabricId is string &&
+             data.headingStyle is string &&
+             data.width is number && data.width > 0 &&
+             data.height is number && data.height > 0 &&
+             data.quantity is number && data.quantity > 0 &&
+             data.totalPrice is number && data.totalPrice >= 0 &&
+             data.createdAt is timestamp;
+    }
+
+    // ===============================================================
+    // Match Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) && isValidUser(request.resource.data) && 
+                      (!('role' in request.resource.data) || request.resource.data.role == 'user');
+      allow update: if isOwner(userId) && isValidUser(request.resource.data) && 
+                      areImmutableFieldsUnchanged(['uid', 'email', 'createdAt', 'role']) || isAdmin();
+      
+      match /designs/{designId} {
+        allow read: if isOwner(userId) || isAdmin();
+        allow create: if isOwner(userId) && isValidDesign(request.resource.data);
+        allow update: if isOwner(userId) && isValidDesign(request.resource.data) && 
+                        areImmutableFieldsUnchanged(['uid', 'createdAt']) || isAdmin();
+        allow delete: if isOwner(userId) || isAdmin();
+      }
+    }
+
+    // Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

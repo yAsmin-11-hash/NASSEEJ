@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Poppins", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+:root {
+  --gold: #C9A24D;
+  --cream: #FFFEF4;
+  --ease-premium: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Custom Easing Utilities */
+.ease-premium {
+  transition-timing-function: var(--ease-premium);
+}
+
+/* Premium Glow Effects */
+.gold-glow {
+  box-shadow: 0 0 20px rgba(201, 162, 77, 0.2);
+  transition: all 0.5s var(--ease-premium);
+}
+
+.gold-glow:hover {
+  box-shadow: 0 0 40px rgba(201, 162, 77, 0.4);
+}
+
+/* Mask Reveal Animation */
+.reveal-mask {
+  mask-image: linear-gradient(to right, black 0%, black 100%);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  animation: reveal-mask 1.5s var(--ease-premium) forwards;
+}
+
+@keyframes reveal-mask {
+  from { mask-size: 0% 100%; }
+  to { mask-size: 100% 100%; }
+}
+
+/* Premium Hover Transitions */
+.transition-standard {
+  transition: all 0.6s var(--ease-premium);
+}
+
+/* Subtle Parallax Background */
+.parallax-bg {
+  transform: translateZ(0);
+  transition: transform 1.5s var(--ease-premium);
+}
+
+.group:hover .parallax-bg {
+  transform: scale(1.05);
+}
+
+/* Smooth Scroll Behavior */
+html {
+  scroll-behavior: smooth;
+  background: black;
+}
+
+/* Typography Refinement */
+.font-arabic {
+  font-family: 'Amiri', serif;
+}
+
+/* Selection */
+::selection {
+  background: var(--gold);
+  color: var(--cream);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+}
+
+/* Hardware Acceleration */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
